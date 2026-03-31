@@ -5,11 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "server": "node server/index.js",
+    "start-all": "npx concurrently \"vite\" \"node server/index.js\"",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview"
   },
   "dependencies": {
+    "axios": "^1.13.6",
     "clsx": "^2.1.1",
     "firebase": "^12.8.0",
     "lucide-react": "^0.563.0",

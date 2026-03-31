@@ -234,6 +234,149 @@ body {
   background-color: var(--primary-teal-light);
 }
 
+/* Responsive Utility Classes */
+.flex-col-mobile {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .flex-row-tablet {
+    flex-direction: row;
+  }
+}
+
+.grid-cols-1 {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.grid-cols-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 640px) {
+  .grid-cols-2-sm {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-cols-3-sm {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .grid-cols-3-md {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .grid-cols-5-md {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-cols-4-lg {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.hidden-mobile {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .hidden-mobile {
+    display: flex;
+  }
+
+  .show-mobile {
+    display: none;
+  }
+}
+
+.text-center-mobile {
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .text-left-tablet {
+    text-align: left;
+  }
+}
+
+/* Responsive Padding/Margin */
+.py-responsive {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+@media (min-width: 768px) {
+  .py-responsive {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+}
+
+/* Base Responsive Typography */
+h1 {
+  font-size: 2.25rem;
+  line-height: 1.2;
+}
+
+@media (min-width: 768px) {
+  h1 {
+    font-size: 3.5rem;
+  }
+}
+
+h2 {
+  font-size: 1.75rem;
+}
+
+@media (min-width: 768px) {
+  h2 {
+    font-size: 2.5rem;
+  }
+}
+
+/* Mobile Menu Specifics */
+.mobile-nav-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: white;
+  z-index: 100;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  transform: translateX(100%);
+  transition: transform 0.3s ease-in-out;
+}
+
+.mobile-nav-overlay.open {
+  transform: translateX(0);
+}
+
+.burger-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.burger-bar {
+  width: 24px;
+  height: 2px;
+  background-color: var(--neutral-gray-800);
+  transition: all 0.2s;
+}
+
 .form-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -284,4 +427,191 @@ body {
 .role-card:hover svg {
   stroke: var(--primary-teal);
   transform: scale(1.1);
+}
+
+/* ================= MODAL ANIMATIONS ================= */
+@keyframes modal-backdrop-in {
+  from { opacity: 0; backdrop-filter: blur(0px); }
+  to { opacity: 1; backdrop-filter: blur(8px); }
+}
+
+@keyframes modal-content-in {
+  from { opacity: 0; transform: scale(0.9) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-backdrop-anim {
+  animation: modal-backdrop-in 0.3s ease-out forwards;
+}
+
+.modal-content-animated {
+  animation: modal-content-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.8) !important;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Hide Spinners for number inputs */
+.no-spinner::-webkit-inner-spin-button,
+.no-spinner::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.no-spinner {
+  -moz-appearance: textfield;
+}
+
+/* ================= UTILITY ANIMATIONS ================= */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes dialogIn {
+  0% { transform: scale(0.9) translateY(20px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+@keyframes dialogOut {
+  0% { transform: scale(1) translateY(0); opacity: 1; }
+  100% { transform: scale(0.9) translateY(20px); opacity: 0; }
+}
+
+.animate-dialog-in {
+  animation: dialogIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards !important;
+}
+
+.animate-dialog-out {
+  animation: dialogOut 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards !important;
+}
+
+/* ================= INTERACTIVE BUTTONS ================= */
+.btn-animated {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  position: relative;
+}
+.btn-animated:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 10px 20px -10px rgba(0, 128, 128, 0.3);
+  color: var(--primary-teal) !important;
+  background-color: var(--primary-teal-light) !important;
+}
+@keyframes pulse-glow {
+  0% { box-shadow: 0 0 0 0 rgba(0, 128, 128, 0.4); }
+  70% { box-shadow: 0 0 0 15px rgba(0, 128, 128, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 128, 128, 0); }
+}
+.pulse-glow {
+  animation: pulse-glow 3s infinite;
+}
+.btn-danger-animated:hover {
+  background-color: #dc2626 !important;
+  box-shadow: 0 10px 15px -3px rgba(220, 38, 38, 0.3);
+  transform: translateY(-2px);
+}
+
+
+/* ================= PREMIUM BUTTON ANIMATIONS ================= */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(to bottom right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+  transform: rotate(45deg);
+  transition: all 0.5s;
+  left: -100%;
+}
+.btn-shine:hover::after {
+  left: 100%;
+}
+.btn-3d {
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 0 var(--primary-teal-hover);
+}
+.btn-3d:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--primary-teal-hover);
+}
+.btn-3d:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 var(--primary-teal-hover);
+}
+.btn-back-hover {
+  transition: all 0.2s;
+}
+.btn-back-hover:hover {
+  padding-left: 0.5rem !important;
+  background-color: var(--primary-teal-light) !important;
+  color: var(--primary-teal) !important;
+}
+.btn-back-hover:hover svg {
+  transform: translateX(-4px);
+  transition: transform 0.2s;
+}
+.btn-success-glow:hover {
+  background-color: var(--success-green) !important;
+  box-shadow: 0 0 15px var(--success-green);
+  transform: scale(1.02);
+  color: white !important;
+}
+
+
+/* ================= WALLET & DASHBOARD PREMIUM UI ================= */
+.wallet-card-gradient {
+  background: linear-gradient(135deg, #008080 0%, #0d9488 50%, #115e59 100%) !important;
+  color: white !important;
+  position: relative;
+  overflow: hidden;
+  border: none !important;
+}
+.wallet-card-gradient::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 150px;
+  height: 150px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  z-index: 0;
+}
+.wallet-card-gradient > * {
+  position: relative;
+  z-index: 1;
+}
+.balance-pulse {
+  animation: balance-pulse 3s infinite ease-in-out;
+}
+@keyframes balance-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.95; transform: scale(1.02); }
+}
+.input-modern-focus:focus-within {
+  border-color: var(--primary-teal);
+  box-shadow: 0 0 0 3px rgba(0, 128, 128, 0.15);
+  transform: translateY(-1px);
+  transition: all 0.2s ease;
+}
+.transaction-item-hover {
+  transition: all 0.2s;
+}
+.transaction-item-hover:hover {
+  background-color: var(--neutral-gray-50) !important;
+  padding-left: 2.5rem !important;
+  border-left: 4px solid var(--primary-teal);
 }

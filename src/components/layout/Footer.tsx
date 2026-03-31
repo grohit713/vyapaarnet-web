@@ -6,7 +6,11 @@ export const Footer: React.FC = () => {
             <div className="container">
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '2rem' }}>
                     <div>
-                        <h3 style={{ fontSize: '1.25rem', fontWeight: 600, marginBottom: '1rem', color: 'white' }}>VyapaarNet</h3>
+                        <img
+                            src="logo.png"
+                            alt="VyapaarNet Logo"
+                            style={{ height: '3rem', marginBottom: '1rem', objectFit: 'contain' }}
+                        />
                         <p style={{ color: 'var(--neutral-gray-300)', fontSize: '0.875rem', lineHeight: '1.5' }}>
                             India's premier B2B marketplace connecting shopkeepers with manufacturers directly.
                         </p>
@@ -35,10 +39,10 @@ export const Footer: React.FC = () => {
                     <div>
                         <h4 style={{ fontWeight: 600, marginBottom: '1rem' }}>Contact</h4>
                         <p style={{ color: 'var(--neutral-gray-300)', fontSize: '0.875rem', marginBottom: '0.5rem' }}>
-                            support@vyapaarnet.com
+                            chinna0109@gmail.com
                         </p>
                         <p style={{ color: 'var(--neutral-gray-300)', fontSize: '0.875rem' }}>
-                            +91 1800-123-4567
+                            +91 8106148107
                         </p>
                     </div>
                 </div>

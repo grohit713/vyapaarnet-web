@@ -48,97 +48,114 @@ const MOCK_AGREEMENTS: Record<string, any> = {
  }
 };
 
-export const ExportEligibilityChecker: React.FC = () => {
- const [step, setStep] = useState(1);
- const [loading, setLoading] = useState(false);
- const [formData, setFormData] = useState({
-  productName: '',
-  description: '',
-  category: '',
-  hsCode: '',
-  exportCountry: 'India',
-  importCountry: '',
-  shipmentValue: '',
-  quantity: ''
- });
+export const ExportEligibilityChecker: React.FC<{ showDialog?: any }> = ({
+  showDialog,
+}) => {
+  const [step, setStep] = useState(1);
+  const [loading, setLoading] = useState(false);
+  const [formData, setFormData] = useState({
+    productName: "",
+    description: "",
+    category: "",
+    hsCode: "",
+    exportCountry: "India",
+    importCountry: "",
+    shipmentValue: "",
+    quantity: "",
+  });
 
- const [suggestedHS, setSuggestedHS] = useState<HSCodeOption[]>([]);
- const [selectedHS, setSelectedHS] = useState<HSCodeOption | null>(null);
- const [results, setResults] = useState<EligibilityResult[]>([]);
- const [readinessScore, setReadinessScore] = useState(0);
- const user = authService.getCurrentUser();
- const [isSaving, setIsSaving] = useState(false);
- const [activeTab, setActiveTab] = useState<'checker' | 'history'>('checker');
- const [history, setHistory] = useState<any[]>([]);
- const [loadingHistory, setLoadingHistory] = useState(false);
+  const [suggestedHS, setSuggestedHS] = useState<HSCodeOption[]>([]);
+  const [selectedHS, setSelectedHS] = useState<HSCodeOption | null>(null);
+  const [results, setResults] = useState<EligibilityResult[]>([]);
+  const [readinessScore, setReadinessScore] = useState(0);
+  const user = authService.getCurrentUser();
+  const [isSaving, setIsSaving] = useState(false);
+  const [activeTab, setActiveTab] = useState<"checker" | "history">("checker");
+  const [history, setHistory] = useState<any[]>([]);
+  const [loadingHistory, setLoadingHistory] = useState(false);
 
- const fetchHistory = async () => {
-  if (!user) return;
-  setLoadingHistory(true);
-  try {
-   const q = query(
-    collection(db, 'trade_checks'),
-    where('userId', '==', user.id),
-    orderBy('timestamp', 'desc')
-   );
-   const snapshot = await getDocs(q);
-   const historyData = snapshot.docs.map(doc => ({
-    id: doc.id,
-    ...doc.data()
-   }));
-   setHistory(historyData);
-  } catch (error) {
-   console.error("Error fetching history:", error);
-  } finally {
-   setLoadingHistory(false);
-  }
- };
+  const fetchHistory = async () => {
+    if (!user) return;
+    setLoadingHistory(true);
+    try {
+      const q = query(
+        collection(db, "trade_checks"),
+        where("userId", "==", user.id),
+        orderBy("timestamp", "desc"),
+      );
+      const snapshot = await getDocs(q);
+      const historyData = snapshot.docs.map((doc) => ({
+        id: doc.id,
+        ...doc.data(),
+      }));
+      setHistory(historyData);
+    } catch (error) {
+      console.error("Error fetching history:", error);
+    } finally {
+      setLoadingHistory(false);
+    }
+  };
 
- React.useEffect(() => {
-  if (activeTab === 'history') {
-   fetchHistory();
-  }
- }, [activeTab]);
+  React.useEffect(() => {
+    if (activeTab === "history") {
+      fetchHistory();
+    }
+  }, [activeTab]);
 
- const saveCheckToFirebase = async (checkResults: EligibilityResult[], score: number) => {
-  if (!user) return;
-  setIsSaving(true);
-  try {
-   await addDoc(collection(db, 'trade_checks'), {
-    userId: user.id,
-    userName: user.name,
-    companyName: user.companyName,
-    productName: formData.productName,
-    description: formData.description,
-    hsCode: selectedHS?.code,
-    hsDescription: selectedHS?.description,
-    exportCountry: formData.exportCountry,
-    importCountry: formData.importCountry,
-    shipmentValue: formData.shipmentValue,
-    quantity: formData.quantity,
-    results: checkResults,
-    readinessScore: score,
-    timestamp: Timestamp.now()
-   });
-   // Success - maybe show a small toast or just log
-   console.log("Trade check saved to Firebase");
-  } catch (error) {
-   console.error("Error saving trade check:", error);
-  } finally {
-   setIsSaving(false);
-  }
- };
+  const saveCheckToFirebase = async (
+    checkResults: EligibilityResult[],
+    score: number,
+  ) => {
+    if (!user) return;
+    setIsSaving(true);
+    try {
+      await addDoc(collection(db, "trade_checks"), {
+        userId: user.id,
+        userName: user.name,
+        companyName: user.companyName,
+        productName: formData.productName,
+        description: formData.description,
+        hsCode: selectedHS?.code,
+        hsDescription: selectedHS?.description,
+        exportCountry: formData.exportCountry,
+        importCountry: formData.importCountry,
+        shipmentValue: formData.shipmentValue,
+        quantity: formData.quantity,
+        results: checkResults,
+        readinessScore: score,
+        timestamp: Timestamp.now(),
+      });
+      // Success - maybe show a small toast or just log
+      console.log("Trade check saved to Firebase");
+    } catch (error) {
+      console.error("Error saving trade check:", error);
+    } finally {
+      setIsSaving(false);
+    }
+  };
 
- const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-  const { name, value } = e.target;
-  setFormData(prev => ({ ...prev, [name]: value }));
- };
+  const handleInputChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+    >,
+  ) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
 
- const runHSClassification = () => {
-  if (!formData.description && !formData.productName) {
-   alert('Please provide product name or description for AI classification.');
-   return;
-  }
+  const runHSClassification = () => {
+    if (!formData.description && !formData.productName) {
+      if (showDialog) {
+        showDialog(
+          "Missing Information",
+          "Please provide product name or description for AI classification.",
+          "error",
+        );
+      } else {
+        alert("Please provide product name or description for AI classification.");
+      }
+      return;
+    }
   setLoading(true);
   // Simulate AI classification delay
   setTimeout(() => {

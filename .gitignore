@@ -21,4 +21,13 @@ dist-ssr
 *.ntvs*
 *.njsproj
 *.sln
-*.sw?
+# Firebase and Backend secrets
+.env
+*.env
+serviceAccount.json
+server/serviceAccount.json
+server/.env
+.firebase/
+.firebaserc
+firebase-debug.log
+.antigravity/

@@ -1,0 +1,18 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /products/{allPaths=**} {
+      // Allow anyone to read product images
+      allow read: if true;
+      
+      // Allow authenticated users to upload/delete their images
+      // We can make this stricter later if needed
+      allow write: if request.auth != null;
+    }
+    
+    // Default rule for everything else
+    match /{allPaths=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}

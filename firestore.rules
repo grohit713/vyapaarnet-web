@@ -15,7 +15,8 @@ service cloud.firestore {
 
     // --- Users Collection ---
     match /users/{userId} {
-      // Authenticated users can read profiles (needed for marketplace visibility)
+      // Allow individual profile reads if logged in, 
+      // and allow minimal list access for connection checks
       allow read: if isAuthenticated();
       // Only the user themselves can update their profile
       allow write: if isOwner(userId);
@@ -23,8 +24,9 @@ service cloud.firestore {
 
     // --- Products Collection ---
     match /products/{productId} {
-      // Anyone logged in can browse products
-      allow read: if isAuthenticated();
+      // Allow anyone (even unauthenticated) to browse products
+      // This is common for marketplaces to show content to visitors
+      allow read: if true;
       
       // Creating a product: must be logged in and set themselves as manufacturer
       allow create: if isAuthenticated() && 

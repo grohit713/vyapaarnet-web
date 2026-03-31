@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "29096385423",
+    "project_id": "vyapaarnet-d7ea1",
+    "storage_bucket": "vyapaarnet-d7ea1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:29096385423:android:941dbdccff2bb0fb0f09fa",
+        "android_client_info": {
+          "package_name": "com.vyapaarnet.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "29096385423-ag9hii62vj95havag5clvk9jlk6efvq7.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDjlzDoCNdaLsoIbEO5oCi7HkdTp6y3RVw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "29096385423-ag9hii62vj95havag5clvk9jlk6efvq7.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

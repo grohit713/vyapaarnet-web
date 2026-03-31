@@ -1,55 +1,41 @@
-import React, { Suspense } from 'react';
-import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import './index.css';
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Navigate,
+} from "react-router-dom";
+import "./index.css";
 
-// Lazy load pages for better performance
-// This splits the code into separate bundles that are loaded only when needed
-const LandingPage = React.lazy(() => import('./pages/public/LandingPage').then(module => ({ default: module.LandingPage })));
-const AuthPage = React.lazy(() => import('./pages/public/AuthPage').then(module => ({ default: module.AuthPage })));
-const BuyerDashboard = React.lazy(() => import('./pages/buyer/BuyerDashboard').then(module => ({ default: module.BuyerDashboard })));
-const SellerDashboard = React.lazy(() => import('./pages/seller/SellerDashboard').then(module => ({ default: module.SellerDashboard })));
-const ManufacturerProfile = React.lazy(() => import('./pages/public/ManufacturerProfile').then(module => ({ default: module.ManufacturerProfile })));
+// Importing pages directly to fix lazy loading issues
+import { LandingPage } from "./pages/public/LandingPage";
+import { AuthPage } from "./pages/public/AuthPage";
+import { BuyerDashboard } from "./pages/buyer/BuyerDashboard";
+import { SellerDashboard } from "./pages/seller/SellerDashboard";
+import { ManufacturerProfile } from "./pages/public/ManufacturerProfile";
+import { PaymentSuccess } from "./pages/public/PaymentSuccess";
+import { AboutPage } from "./pages/public/AboutPage";
 
-// Loading fallback component
-const PageLoader = () => (
-  <div style={{
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
-    height: '100vh',
-    width: '100%',
-    backgroundColor: 'var(--neutral-gray-50)'
-  }}>
-    <div className="animate-spin" style={{
-      width: '40px',
-      height: '40px',
-      border: '3px solid #e5e7eb',
-      borderTop: '3px solid var(--primary-teal)',
-      borderRadius: '50%'
-    }} />
-  </div>
-);
-
-import { FirebaseConnectionCheck } from './components/FirebaseConnectionCheck';
+import { ToastProvider } from "./components/common/ToastProvider";
 
 function App() {
   return (
-    <Router>
-      <div className="app">
-        <FirebaseConnectionCheck />
-        <Suspense fallback={<PageLoader />}>
+    <ToastProvider>
+      <Router>
+        <div className="app">
           <Routes>
             <Route path="/" element={<LandingPage />} />
+            <Route path="/about" element={<AboutPage />} />
             <Route path="/login" element={<AuthPage />} />
             <Route path="/register" element={<AuthPage />} />
             <Route path="/buyer/*" element={<BuyerDashboard />} />
             <Route path="/seller/*" element={<SellerDashboard />} />
             <Route path="/manufacturer/:id" element={<ManufacturerProfile />} />
+            <Route path="/payment/success" element={<PaymentSuccess />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
-        </Suspense>
-      </div>
-    </Router>
+        </div>
+      </Router>
+    </ToastProvider>
   );
 }
 
